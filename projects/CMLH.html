@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calibration-Free PT Assessment – Kunwoo Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:#0b0c10; --panel:#111218; --text:#e9eaee; --muted:#b6b8c3;
+    --border:#232533; --accent:#6ee7b7; --radius:16px; --maxw:980px;
+    --canvas:#ffffff; --canvas-border:#e5e7eb;
+  }
+  [data-theme="light"] {
+    --bg:#ffffff; --panel:#f6f7fb; --text:#111218; --muted:#4b5563;
+    --border:#e5e7eb; --accent:#059669;
+    --canvas:#ffffff; --canvas-border:#e5e7eb;
+  }
+  * { box-sizing:border-box }
+  body {
+    margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    background:var(--bg); color:var(--text); line-height:1.65;
+  }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:24px }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px }
+  a { color:var(--text); text-decoration:none }
+  a:hover { color:var(--accent) }
+  .topbar { display:flex; justify-content:space-between; gap:12px; margin-bottom:12px }
+  .back { display:inline-block; border:1px solid var(--border); padding:8px 12px; border-radius:10px }
+  .btn {
+    appearance:none; border:1px solid var(--border); background:transparent; color:var(--text);
+    padding:8px 12px; border-radius:999px; cursor:pointer; font-weight:500;
+  }
+  .btn:hover { border-color:var(--accent) }
+  h1 { margin:6px 0; font-size:1.7rem }
+  h2 { margin:1.5rem 0 .75rem; font-size:1.22rem; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+  .muted { color:var(--muted) }
+  .tagrow { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+  .tag { border:1px dashed var(--border); border-radius:999px; padding:4px 10px; font-size:.85rem; color:var(--muted) }
+  section { margin:24px 0 }
+  .role-box{background:rgba(255,255,255,.02);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  [data-theme="light"] .role-box{background:rgba(0,0,0,.02)}
+
+  /* Figures */
+  figure { margin:0 }
+  .canvas {
+    background:var(--canvas); border:1px solid var(--canvas-border);
+    border-radius:14px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.12);
+  }
+  .canvas > * { display:block; width:100% }
+  figcaption { margin:0; padding:10px 14px; font-size:0.9rem; color:var(--muted); background:rgba(255,255,255,0.05); border-top:1px solid var(--canvas-border); font-style:italic; text-align:center; }
+  [data-theme="light"] figcaption { background:rgba(0,0,0,0.03); }
+  footer { margin-top:18px; color:var(--muted); font-size:.9rem; text-align:center }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../index.html">← Back to Home</a>
+      <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle light/dark">🌓 Theme</button>
+    </div>
+
+    <article class="card">
+      <header>
+        <h1>Calibration-Free Physical Therapy Assessment</h1>
+        <p class="muted">Automating PT evaluation with uncalibrated cameras and IMUs.</p>
+        <div class="tagrow">
+          <span class="tag">Sensor Fusion</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </header>
+
+      <section>
+        <h2>Introduction</h2>
+        <p>
+          Physical therapy requires consistent monitoring to be effective, but manual assessment is subjective and labor-intensive. 
+          <strong>The objective of this project</strong> is to create a fully automated system that can evaluate exercise quality (e.g., step-ups) using consumer-grade cameras and wearables, <em>without</em> requiring complex calibration steps.
+        </p>
+        <p>
+          By removing the technical barrier of calibration, we enable scalable, at-home remote patient monitoring, increasing equity in access to high-quality rehabilitation.
+        </p>
+      </section>
+
+      <section class="role-box">
+        <h3 style="margin-top:0; color:var(--accent)">My Role & Contributions</h3>
+        <p>
+            I co-developed the <strong>multimodal sensor fusion pipeline</strong>. My specific technical contributions included:
+        </p>
+        <ul style="margin-top:8px; padding-left:20px;">
+            <li>Developing the algorithm to <strong>auto-calibrate</strong> two RGB cameras and align uncalibrated IMU signals to body segments, reducing setup time by 30+ minutes.</li>
+            <li>Extracting kinematic features from the fused data to train a <strong>Random Forest classifier</strong>.</li>
+            <li>Validating the system against ground-truth data from 38 subjects.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>System Design</h2>
+        <p>
+            The pipeline operates in three stages. First, we use OpenPose to detect 2D keypoints from uncalibrated video. Second, we fit a statistical body model (SMPL) to these keypoints while jointly optimizing for camera extrinsics. Finally, we fuse IMU data to refine the high-frequency motion details.
+        </p>
+        <figure class="canvas">
+          <img src="cmlh_figures/f2.png" alt="Pipeline diagram showing fusion steps." />
+          <figcaption>
+            <strong>Figure 1:</strong> The auto-calibration pipeline fuses video and IMU data to recover accurate kinematics without manual markers.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Evaluation</h2>
+        <p>
+            We evaluated the system on 824 trials of step-up exercises. The classifier was tasked with identifying common errors such as "insufficient knee flexion" or "trunk lean."
+        </p>
+        <figure class="canvas">
+          <img src="cmlh_figures/t1.png" alt="Table showing classification accuracy." />
+          <figcaption>
+            <strong>Table 1:</strong> Our fusion method achieved <strong>66.8% accuracy</strong>, significantly outperforming single-sensor baselines and approaching the agreement level found between human clinicians.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Conclusion</h2>
+        <p>
+            The system demonstrates that "calibration-free" does not have to mean "low accuracy." By intelligently fusing sparse data sources, we can provide automated, clinically relevant feedback. Future work will focus on deploying this system on mobile devices to further lower the barrier to entry for patients.
+        </p>
+      </section>
+
+    </article>
+
+    <footer>© <script>document.write(new Date().getFullYear())</script> Kunwoo Lee</footer>
+  </div>
+    <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    btn?.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>

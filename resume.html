@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kunwoo Lee — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:#0b0c10; --panel:#111218; --text:#e9eaee; --muted:#b6b8c3;
+    --border:#232533; --accent:#6ee7b7; --accent-2:#60a5fa; --radius:16px; --maxw:900px;
+  }
+  [data-theme="light"] {
+    --bg:#ffffff; --panel:#f6f7fb; --text:#111218; --muted:#4b5563;
+    --border:#e5e7eb; --accent:#059669; --accent-2:#2563eb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
+  .topbar { display:flex; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .back { display:inline-block; border:1px solid var(--border); padding:8px 12px; border-radius:10px; text-decoration:none; color:var(--text); }
+  .back:hover { color:var(--accent); border-color:var(--accent); }
+  .btn {
+    appearance:none; border:1px solid var(--border); background:transparent; color:var(--text);
+    padding:8px 12px; border-radius:999px; cursor:pointer; font-weight:500;
+  }
+  .btn:hover { border-color:var(--accent); }
+
+  /* Resume Container */
+  .resume {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 40px 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  
+  /* Header */
+  .resume-header {
+    text-align: center; padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .resume-header h1 {
+    font-size: 2rem; font-weight: 600; margin-bottom: 8px;
+  }
+  .resume-header .contact {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 12px; font-size: .9rem; color: var(--muted);
+  }
+  .resume-header .contact a {
+    color: var(--text); text-decoration: none;
+  }
+  .resume-header .contact a:hover { color: var(--accent); }
+  .resume-header .contact span::before {
+    content: "•"; margin: 0 8px; color: var(--border);
+  }
+  .resume-header .contact span:first-child::before { content: none; }
+
+  /* Section */
+  .section {
+    margin-top: 22px;
+  }
+  .section-title {
+    font-size: 1.15rem; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 4px; margin-bottom: 12px;
+  }
+
+  /* Skills Grid */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px; font-size: .95rem;
+  }
+  .skill-item { display: flex; align-items: baseline; }
+  .skill-label { font-weight: 600; min-width: 140px; color: var(--text); }
+  .skill-value { color: var(--muted); }
+
+  /* Entry */
+  .entry {
+    margin-bottom: 16px;
+  }
+  .entry-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .entry-title {
+    font-weight: 600; font-size: 1rem;
+  }
+  .entry-org {
+    font-style: italic; color: var(--muted); font-size: .92rem;
+  }
+  .entry-date {
+    color: var(--muted); font-size: .88rem; white-space: nowrap;
+  }
+  .entry-details {
+    color: var(--muted); font-size: .9rem; margin-bottom: 6px;
+  }
+
+  /* Bullets */
+  ul.bullets {
+    list-style: none; padding-left: 0; margin-top: 6px;
+  }
+  ul.bullets li {
+    position: relative; padding-left: 18px; margin-bottom: 5px;
+    font-size: .92rem; line-height: 1.5;
+  }
+  ul.bullets li::before {
+    content: "▸"; position: absolute; left: 0; color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* Education compact */
+  .education-compact .entry {
+    margin-bottom: 10px;
+  }
+  
+  /* Coursework */
+  .coursework-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 6px; font-size: .9rem; color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .resume { padding: 30px 25px; }
+    .skills-grid, .coursework-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: white; }
+    .topbar { display: none; }
+    .resume { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← Back to Portfolio</a>
+      <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle light/dark">🌓 Theme</button>
+    </div>
+
+    <div class="resume">
+      <!-- Header -->
+      <header class="resume-header">
+        <h1>Kunwoo Lee</h1>
+        <div class="contact">
+          <span><a href="tel:+13123584968">+1 312-358-4968</a></span>
+          <span><a href="mailto:kunwool@andrew.cmu.edu">kunwool@andrew.cmu.edu</a></span>
+          <span><a href="https://kunwooleekay.github.io" target="_blank" rel="noopener">kunwooleekay.github.io</a></span>
+        </div>
+      </header>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <span class="skill-label">Programming:</span>
+            <span class="skill-value">Python, C++</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-label">ML/AI Frameworks:</span>
+            <span class="skill-value">PyTorch, TensorFlow</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-label">Cloud/HPC:</span>
+            <span class="skill-value">Slurm, AWS</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-label">Biomechanics Tools:</span>
+            <span class="skill-value">OpenSim, Theia3D, Visual3D, OpenCap</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-label">Visualization:</span>
+            <span class="skill-value">AitViewer, PyTorch3D</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-label">Domain Expertise:</span>
+            <span class="skill-value">Computer Vision, Biomechanics, Sensor Fusion, Deep Learning</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section education-compact">
+        <h2 class="section-title">Education</h2>
+        
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">Master of Science in Mechanical Engineering – Research</div>
+              <div class="entry-org">Carnegie Mellon University, Pittsburgh, PA</div>
+            </div>
+            <div class="entry-date">May 2026</div>
+          </div>
+          <div class="entry-details">GPA: 3.91/4.0</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">Bachelor of Science in Mechanical Engineering</div>
+              <div class="entry-org">Illinois Institute of Technology, Chicago, IL</div>
+            </div>
+            <div class="entry-date">May 2024</div>
+          </div>
+          <div class="entry-details">Summa Cum Laude, GPA: 3.86/4.0</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">Bachelor of Science in Mechanical Engineering</div>
+              <div class="entry-org">Inha University, Incheon, South Korea</div>
+            </div>
+            <div class="entry-date">Feb 2017 – Dec 2021</div>
+          </div>
+          <div class="entry-details">Honor Student, GPA: 4.43/4.5</div>
+        </div>
+      </section>
+
+      <!-- Research Experience -->
+      <section class="section">
+        <h2 class="section-title">Research Experience</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">Sparse-Sensor Motion Tracking for Accessible Biomechanics</div>
+              <div class="entry-org">Graduate Research Assistant, Carnegie Mellon University</div>
+            </div>
+            <div class="entry-date">Aug 2025 – Present</div>
+          </div>
+          <ul class="bullets">
+            <li>Developed generative AI system to recover full-body kinematics from sparse sensors (VR headset and controllers), enabling accessible biomechanics analysis without expensive marker-based systems</li>
+            <li>Extended framework to handle out-of-distribution single-legged tasks with potential extensions to RGB or IMU inputs</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">Calibration-Free Multimodal Physical Therapy Assessment</div>
+              <div class="entry-org">Graduate Research Assistant, Carnegie Mellon University</div>
+            </div>
+            <div class="entry-date">May 2025 – Aug 2025</div>
+          </div>
+          <ul class="bullets">
+            <li>Co-developed multimodal pipeline autocalibrating 2 RGB cameras and aligning uncalibrated IMU signals to body segments, eliminating 30+ min manual setup per session</li>
+            <li>Trained random forest classifier on 38 subjects (824 trials) achieving 66.8% accuracy, exceeding inter-clinician agreement and enabling scalable PT assessment</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">Validating Computer Vision-Based Human Kinetics Estimation</div>
+              <div class="entry-org">Graduate Research Assistant, Carnegie Mellon University</div>
+            </div>
+            <div class="entry-date">Sep 2024 – Aug 2025</div>
+          </div>
+          <ul class="bullets">
+            <li>Extended muscle-driven simulation framework with asymmetric foot-contact handling and kinematic stabilization modules, enabling accurate simulation of unconventional movements</li>
+            <li>Benchmarked 3 commercial/open-source softwares against marker-based ground truth across 4 task types, providing quantitative accuracy metrics to inform accessibility vs. precision trade-offs</li>
+            <li>Simulated marker registration uncertainty (±1cm) revealing state-of-the-art multiview methods achieve comparable accuracy to marker-based systems under specific conditions</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">sEMG-Based Keyboard-Free Typing with Deep Learning</div>
+              <div class="entry-org">Course Project (11-785), Carnegie Mellon University</div>
+            </div>
+            <div class="entry-date">Jan 2025 – May 2025</div>
+          </div>
+          <ul class="bullets">
+            <li>Developed Transformer-based model mapping wrist sEMG signals to keyboard input, improving character error rate by ~25% over Time-Depth Separable Network baseline</li>
+            <li>Conducted large-scale experiments on PSC Bridges-2 HPC using Slurm, PyTorch Lightning, and Hydra for efficient, reproducible training at scale</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">CNN-Based Estimation of Airfoil Kinematics</div>
+              <div class="entry-org">Undergraduate Research Assistant, Illinois Institute of Technology</div>
+            </div>
+            <div class="entry-date">Jan 2023 – May 2024</div>
+          </div>
+          <ul class="bullets">
+            <li>Designed CNN in TensorFlow predicting airfoil pitching kinematics from wake snapshots, achieving >90% accuracy and enabling faster prediction from smaller measurement fields</li>
+            <li>Generated high-fidelity training data using DNS of periodic and non-periodic airfoil motions for robust evaluation across diverse flow regimes</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <div class="entry-title">AI & Computational Modeling for Healthcare Applications</div>
+              <div class="entry-org">Undergraduate Research Assistant, Inha University, South Korea</div>
+            </div>
+            <div class="entry-date">Jan 2022 – Jul 2022</div>
+          </div>
+          <ul class="bullets">
+            <li>Achieved 98.6% accuracy classifying 5 arrhythmia types from ECG signals, surpassing state-of-the-art benchmark (97.3%) using CNN in TensorFlow</li>
+            <li>Quantified impact of anastomosis angle and graft porosity on vascular bypass patency via CFD, demonstrating larger angles reduce low wall shear stress regions by 40%</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section class="section">
+        <h2 class="section-title">Selected Publications & Presentations</h2>
+        
+        <div class="entry">
+          <div class="entry-details" style="margin-bottom:8px;">
+            <strong>Kunwoo Lee</strong>*, Soyong Shin*, et al. <em>Domain Knowledge Improves AI-Based Evaluation of Physical Therapy Performance.</em> (In preparation) (* Equal contribution)
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-details" style="margin-bottom:8px;">
+            <strong>Kunwoo Lee</strong>*, Chaeeun Lee*, et al. <em>Does Markerless Motion Tracking Hold Up Under Load? Evaluation of Multi-View Methods for Lower-Extremity Joint-Moment Estimation.</em> Journal of Biomechanics (In preparation) (* Equal contribution)
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-details" style="margin-bottom:8px;">
+            <strong>Kunwoo Lee</strong>, Dhivya Sreedhar, et al. <em>Typing Reinvented: Towards Hands-Free Input via sEMG.</em> arXiv preprint, 2025
+          </div>
+        </div>
+      </section>
+
+      <!-- Awards -->
+      <section class="section">
+        <h2 class="section-title">Awards & Honors</h2>
+        <div class="coursework-grid">
+          <div>Summa Cum Laude, Illinois Tech (2024)</div>
+          <div>Dean's List, Illinois Tech (2022–2023)</div>
+          <div>TOEFL Exchange Scholarship, ETS Korea (2022)</div>
+          <div>Honor Student, Inha University (2020–2021)</div>
+          <div>Academic Excellence Scholarship, Inha (2020–2021)</div>
+          <div>Soldier of Valor Award, ROK Army (2019)</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    
+    const btn = document.getElementById('themeToggle');
+    const setTheme = (mode) => {
+      root.setAttribute('data-theme', mode);
+      localStorage.setItem('theme', mode);
+      btn?.setAttribute('aria-pressed', String(mode === 'light'));
+    };
+    
+    btn?.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      setTheme(next);
+    });
+    
+    btn?.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'light'));
+  </script>
+</body>
+</html>

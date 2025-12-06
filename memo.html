@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Justification Memo – Kunwoo Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0c10; --panel:#111218; --text:#e9eaee; --muted:#b6b8c3;
+    --border:#232533; --accent:#6ee7b7; --radius:16px; --maxw:800px;
+  }
+  [data-theme="light"]{
+    --bg:#ffffff; --panel:#f6f7fb; --text:#111218; --muted:#4b5563;
+    --border:#e5e7eb; --accent:#059669;
+  }
+  body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);line-height:1.65}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:40px}
+  
+  /* Memo Header Styles */
+  .memo-header { margin-bottom: 30px; border-bottom: 2px solid var(--border); padding-bottom: 20px; }
+  .memo-row { display: grid; grid-template-columns: 80px 1fr; gap: 10px; margin-bottom: 8px; }
+  .label { font-weight: 600; color: var(--accent); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.05em; }
+  
+  h1 { font-size: 1.5rem; margin-top: 0; margin-bottom: 1rem; }
+  h2 { font-size: 1.2rem; color: var(--text); margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  p { margin-bottom: 1rem; }
+  
+  .back-link { display: inline-block; margin-top: 20px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .back-link:hover { text-decoration: underline; }
+
+  /* Theme Toggle (minimal) */
+  .theme-btn { position: absolute; top: 20px; right: 20px; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <button class="theme-btn" id="themeToggle">🌓 Theme</button>
+
+  <div class="wrap">
+    <div class="card">
+      
+      <div class="memo-header">
+        <div class="memo-row">
+          <span class="label">To:</span>
+          <span>Recruitia Jobness</span>
+        </div>
+        <div class="memo-row">
+          <span class="label">From:</span>
+          <span>Kunwoo Lee</span>
+        </div>
+        <div class="memo-row">
+          <span class="label">Date:</span>
+          <span>December 6, 2025</span>
+        </div>
+        <div class="memo-row">
+          <span class="label">Subject:</span>
+          <span>Justification of Engineering Portfolio Design and Content</span>
+        </div>
+        <div class="memo-row">
+            <span class="label">Link:</span>
+            <span><a href="index.html" style="color:var(--accent)">Kunwoo Lee Portfolio (index.html)</a></span>
+        </div>
+      </div>
+
+      <h2>Target Audience & Key Skills</h2>
+      <p>
+        I designed this portfolio to appeal to R&D hiring managers in the <strong>medical device, wearable technology, and biomechanics</strong> sectors (e.g., Meta Reality Labs, Verily, or academic research labs). These employers value candidates who exist at the intersection of mechanical engineering and artificial intelligence.
+      </p>
+      <p>
+        Consequently, I tailored my content to emphasize the following high-priority skills:
+      </p>
+      <ul>
+        <li><strong>Multimodal Sensor Fusion:</strong> Combining disparate data sources (IMU, RGB video) for robust analysis.</li>
+        <li><strong>Generative AI & Deep Learning:</strong> Applying PyTorch and modern architectures (Transformers/Conformers) to biological signal processing.</li>
+        <li><strong>Clinical Translation:</strong> The ability to frame technical engineering problems within the context of patient care and accessibility.</li>
+      </ul>
+
+      <h2>Content Strategy</h2>
+      <p>
+        To demonstrate the skills listed above, I selected four distinct projects that show a progression from fundamental research to applied systems. 
+      </p>
+      <p>
+        I utilized the <strong>IMRD (Introduction, Methods, Results, Discussion)</strong> structure for my project pages. I chose this over the IDEC model because my target audience consists of researchers and scientists who are accustomed to reading academic papers. This structure allows them to quickly assess the scientific rigor of my work.
+      </p>
+      <p>
+        Furthermore, I added a distinct <strong>"My Role & Contributions"</strong> section to every project page. Collaborative research often obscures individual effort; this section ensures employers explicitly understand my specific technical contributions, such as "managing HPC clusters" or "designing the auto-calibration algorithm," rather than just the group's general success.
+      </p>
+
+      <h2>Design & Layout Choices</h2>
+      <p>
+        <strong>Visual Hierarchy:</strong> I implemented a "card-based" layout with a clean grid system. This mimics the interface of modern software documentation and technical dashboards, signaling to the employer that I am comfortable with software development standards.
+      </p>
+      <p>
+        <strong>Typography and Contrast:</strong> I selected <em>Poppins</em>, a geometric sans-serif font, for its high legibility on screens. I heavily utilized "dark mode" aesthetics (high contrast light text on dark backgrounds) as the default, which is the preferred environment for computer vision engineers and data scientists, aligning with the culture of my target industry.
+      </p>
+      <p>
+        <strong>Navigation:</strong> The navigation was kept flat and intuitive. The "Education" and "Skills" sections were brought to the forefront of the homepage to ensure they are machine-readable for Applicant Tracking Systems (ATS) and immediately visible to recruiters skimming the page.
+      </p>
+
+      <a href="index.html" class="back-link">← Return to Portfolio</a>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>

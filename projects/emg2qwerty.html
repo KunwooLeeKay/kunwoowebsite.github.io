@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EMG→QWERTY: Hands-Free Typing – Kunwoo Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0c10; --panel:#111218; --text:#e9eaee; --muted:#b6b8c3;
+    --border:#232533; --accent:#6ee7b7; --radius:16px; --maxw:980px;
+  }
+  [data-theme="light"]{
+    --bg:#ffffff; --panel:#f6f7fb; --text:#111218; --muted:#4b5563;
+    --border:#e5e7eb; --accent:#059669;
+  }
+  body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);line-height:1.65}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  a{color:var(--text);text-decoration:none} a:hover{color:var(--accent)}
+  .topbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .back{display:inline-block;border:1px solid var(--border);padding:8px 12px;border-radius:10px}
+  .btn{appearance:none;border:1px solid var(--border);background:transparent;color:var(--text);
+       padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:500}
+  .btn:hover{border-color:var(--accent)}
+
+  h1{margin:.2rem 0 .5rem;font-size:1.7rem}
+  h2{margin:1.5rem 0 .75rem;font-size:1.18rem;border-bottom:1px solid var(--border);padding-bottom:5px}
+  .muted{color:var(--muted)}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .tag{border:1px dashed var(--border);border-radius:999px;padding:4px 10px;font-size:.85rem;color:var(--muted)}
+  section{margin:24px 0}
+  
+  .role-box{background:rgba(255,255,255,.02);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  [data-theme="light"] .role-box{background:rgba(0,0,0,.02)}
+  .box{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:12px;padding:12px}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+  th{background:rgba(255,255,255,.03);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  footer{margin-top:18px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../index.html">← Back to Home</a>
+      <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle light/dark">🌓 Theme</button>
+    </div>
+
+    <article class="card">
+      <header>
+        <h1>EMG→QWERTY: Towards Hands-Free Typing via sEMG</h1>
+        <p class="muted">
+          Exploring <strong>Transformer/Conformer encoders</strong> for mapping wrist sEMG signals to virtual keyboard input.
+        </p>        
+        <div class="tagrow">
+          <span class="tag">Deep Learning</span>
+          <span class="tag">PyTorch Lightning</span>
+          <span class="tag">HPC (Slurm)</span>
+        </div>
+      </header>
+
+      <figure style="text-align:center; margin:24px auto; max-width:640px;">
+        <video autoplay loop muted playsinline
+              style="width:100%; border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.12);">
+          <source src="emg2qwerty_figures/demo_downsized.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px; font-size:.9rem; color:var(--muted);">
+            Demonstration of sEMG-to-text decoding.
+        </figcaption>
+      </figure>
+
+      <section>
+        <h2>Introduction</h2>
+        <p>
+          Current text input methods for Virtual Reality (VR) and spatial computing—such as hand-tracking or gaze-dwelling—are often slow and physically fatiguing. 
+          <strong>The objective of this project</strong> was to develop a "silent speech" interface that allows users to type on a QWERTY keyboard using only imperceptible muscle movements in the wrist detected by surface electromyography (sEMG).
+        </p>
+        <p>
+          This technology has immense social value, offering a high-bandwidth, accessible communication channel for individuals with motor impairments or those needing discrete, privacy-preserving text entry.
+        </p>
+      </section>
+
+      <section class="role-box">
+        <h3 style="margin-top:0; color:var(--accent)">My Role & Contributions</h3>
+        <p>
+            I was responsible for the <strong>model architecture design and large-scale training</strong>. Specifically, I:
+        </p>
+        <ul style="margin-top:8px; padding-left:20px;">
+            <li>Developed and tuned <strong>Transformer and Conformer</strong> encoders using <strong>PyTorch Lightning</strong> to handle temporal sEMG sequences.</li>
+            <li>Managed large-scale training jobs on the <strong>PSC Bridges-2 HPC cluster</strong> using Slurm and Hydra for configuration management.</li>
+            <li>Implemented CTC loss functions and beam-search decoders to map continuous signals to discrete text characters.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Methods</h2>
+        <p>
+          We utilized a dataset of 108 users (~346 hours) provided by Meta. The raw 32-channel sEMG signals were converted into log-spectrograms. 
+          To improve robustness against electrode shifts (a common issue in wearables), we applied rotation-invariant adaptation layers and SpecAugment.
+        </p>
+        <div class="box">
+          <p><strong>Architecture Variants Tested:</strong></p>
+          <ul style="margin:0; padding-left:20px">
+            <li><strong>TDS (Baseline):</strong> Time-Depth Separable convolutions.</li>
+            <li><strong>Transformer Encoder:</strong> Added self-attention to capture long-range muscle activation dependencies.</li>
+            <li><strong>Conformer:</strong> Fused convolution and attention for parameter efficiency.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <p>
+            Our Conformer-based approach outperformed the baseline, reducing the Character Error Rate (CER) significantly.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Generic CER (Online)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TDS (Baseline)</td>
+              <td>24.98%</td>
+            </tr>
+            <tr>
+              <td>TDS + Transformer</td>
+              <td>21.60%</td>
+            </tr>
+            <tr>
+              <td><strong>Conformer (Ours)</strong></td>
+              <td><strong>20.34%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+            The results indicate that attention mechanisms successfully capture the subtle temporal co-articulation of muscle movements during typing, improving accuracy by ~25% over the baseline without requiring user-specific calibration.
+        </p>
+      </section>
+
+      <section>
+        <h2>Discussion</h2>
+        <p>
+          While the Conformer model achieved state-of-the-art results for generic models, a ~20% error rate is still too high for fluid typing without autocorrect. 
+          However, when paired with an LLM (GPT-4) for post-processing, the system becomes viable for real-world use. 
+          Future work will focus on reducing the latency introduced by the attention window to ensure the system feels "instant" to the user.
+        </p>
+      </section>
+
+    </article>
+
+    <footer>© <script>document.write(new Date().getFullYear())</script> Kunwoo Lee</footer>
+  </div>
+    <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    const btn = document.getElementById('themeToggle');
+    btn?.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>
